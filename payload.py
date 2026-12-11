@@ -23,8 +23,8 @@ def best_payload(items, W, V, show=False):
         # Loop BACKWARDS so this instrument is counted at most once.
         for w in range(W, wt - 1, -1):
             for v in range(V, vol - 1, -1):
-                with_it = dp[w - wt][v - vol] + val   # take it
-                if with_it > dp[w][v]:                # better than skipping it?
+                with_it = dp[w - wt][v - vol] + val  # take it
+                if with_it > dp[w][v]:  # better than skipping it?
                     dp[w][v] = with_it
                     t[w][v] = True
         took.append(t)
