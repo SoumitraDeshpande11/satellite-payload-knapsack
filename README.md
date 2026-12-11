@@ -34,7 +34,7 @@ Needs a C++17 compiler (g++ or clang++), standard library only.
 
 ```bash
 g++ -std=c++17 -O2 -o payload payload.cpp
-./payload            # runs the case-study example and prints the grid after each instrument
+./payload            # runs the case-study example
 ```
 
 Output of `./payload` (last lines):
@@ -58,5 +58,5 @@ Example from the case study: items `(w, v, value)` = `(2,3,10), (3,1,8), (4,4,15
 
 | File | What it is |
 | --- | --- |
-| `payload.cpp` | the solver `bestPayload(items, W, V)`, the grid printer and `main()` with the case-study example |
+| `payload.cpp` | the solver `bestPayload(items, W, V)` and `main()` with the case-study example |
 | `documentation.pdf` | full explanation with pseudocode, a worked example and diagrams |

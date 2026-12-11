@@ -1,7 +1,5 @@
 #include <algorithm>
-#include <iomanip>
 #include <iostream>
-#include <string>
 #include <utility>
 #include <vector>
 
@@ -13,29 +11,8 @@ struct Instrument {
     int value;
 };
 
-string describe(const Instrument& it) {
-    return "(" + to_string(it.weight) + ", " + to_string(it.volume) + ", " +
-           to_string(it.value) + ")";
-}
-
-void printTable(const vector<vector<int>>& dp, const string& title) {
-    cout << title << "\n  w\\v";
-    for (size_t v = 0; v < dp[0].size(); v++) {
-        cout << " " << setw(3) << v;
-    }
-    cout << "\n";
-    for (size_t w = 0; w < dp.size(); w++) {
-        cout << "  " << setw(3) << w;
-        for (int x : dp[w]) {
-            cout << " " << setw(3) << x;
-        }
-        cout << "\n";
-    }
-    cout << "\n";
-}
-
 pair<int, vector<int>> bestPayload(const vector<Instrument>& items,
-                                   int W, int V, bool show = false) {
+                                   int W, int V) {
     vector<vector<int>> dp(W + 1, vector<int>(V + 1, 0));
     vector<vector<vector<bool>>> took;
 
@@ -52,10 +29,6 @@ pair<int, vector<int>> bestPayload(const vector<Instrument>& items,
             }
         }
         took.push_back(t);
-        if (show) {
-            printTable(dp, "dp after instrument " + to_string(i + 1) + " " +
-                               describe(items[i]));
-        }
     }
 
     vector<int> chosen;
@@ -78,11 +51,12 @@ int main() {
 
     cout << "Instruments (weight, volume, value):\n";
     for (size_t i = 0; i < items.size(); i++) {
-        cout << "  " << i + 1 << ": " << describe(items[i]) << "\n";
+        cout << "  " << i + 1 << ": (" << items[i].weight << ", " << items[i].volume << ", "
+             << items[i].value << ")\n";
     }
     cout << "Limits: W = " << W << ", V = " << V << "\n\n";
 
-    auto [value, chosen] = bestPayload(items, W, V, true);
+    auto [value, chosen] = bestPayload(items, W, V);
 
     int totalW = 0, totalV = 0;
     for (int i : chosen) {
